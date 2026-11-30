@@ -261,7 +261,7 @@ internal fun ElevatedBarColumn(bottomShadow: Boolean = true, content: @Composabl
                     )
                 }
             }
-            .background(tone),
+            .background(DesignColors.GlassFill),
         content = content,
     )
 }
