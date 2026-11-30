@@ -99,7 +99,7 @@ internal fun DesktopPlayerBar(
     val item = queue.currentItem ?: return
     val expand by rememberUpdatedState(onExpand)
     Column(
-        modifier.fillMaxWidth().background(background)
+        modifier.fillMaxWidth().background(DesignColors.GlassFill)
             // A tap the controls leave unconsumed; not clickable(), which would merge the controls into one a11y node.
             .pointerInput(Unit) { detectTapGestures { expand() } },
     ) {
