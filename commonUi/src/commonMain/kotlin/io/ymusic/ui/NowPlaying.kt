@@ -1640,24 +1640,23 @@ private fun BoxScope.PlaybackErrorText(
 @Composable
 private fun PlayerTopBar(coordinator: PlaybackCoordinator, onClose: () -> Unit) {
     val player = coordinator.player
-    Row(
-        // Paddings/gaps shave the ActionIcon hit-inset (8dp) so the glyphs keep the bar's metrics.
-        Modifier.fillMaxWidth()
-            .background(DesignColors.GlassFill)
-            .border(1.dp, DesignColors.GlassBorder, RoundedCornerShape(18.dp))
-            .padding(horizontal = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        ActionIcon(Icons.Default.KeyboardArrowDown, stringResource(Res.string.cd_close), onClick = onClose)
-        Box(Modifier.weight(1f))
-        DownloadAction(coordinator)
-        SponsorBlockToggle(coordinator, rememberSponsorBlockState(coordinator))
-        PlayerSleepTimerButton(coordinator)
-        qualityChoices(player)?.let { choices ->
-            QualityChip(choices.label, choices.options, choices.selectedId) { player.selectVideoQuality(it) }
+    GlassSurface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+        Row(
+            // Paddings/gaps shave the ActionIcon hit-inset (8dp) so the glyphs keep the bar's metrics.
+            Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ActionIcon(Icons.Default.KeyboardArrowDown, stringResource(Res.string.cd_close), onClick = onClose)
+            Box(Modifier.weight(1f))
+            DownloadAction(coordinator)
+            SponsorBlockToggle(coordinator, rememberSponsorBlockState(coordinator))
+            PlayerSleepTimerButton(coordinator)
+            qualityChoices(player)?.let { choices ->
+                QualityChip(choices.label, choices.options, choices.selectedId) { player.selectVideoQuality(it) }
+            }
+            PlayerMoreMenu(coordinator)
         }
-        PlayerMoreMenu(coordinator)
     }
 }
 
