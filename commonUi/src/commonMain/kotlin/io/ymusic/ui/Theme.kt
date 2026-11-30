@@ -61,6 +61,10 @@ data class DesignPalette(
     /** The search input's gray pill fill. */
     val FieldPill: Color,
     val BrandGreen: Color,
+    /** Translucent glass fill for shared player and navigation surfaces. */
+    val GlassFill: Color,
+    val GlassBorder: Color,
+    val GlassHighlight: Color,
 ) {
     /** On-artwork badge fill — fixed across themes (sits on imagery, not the surface). */
     val BadgeInk = Color(0xFF333333)
@@ -100,6 +104,9 @@ val LightDesignColors = DesignPalette(
     SettingsCard = Color(0xFFF2F2F2),
     FieldPill = Color(0xFFF1F1F1),
     BrandGreen = Color(0xFF1DB954),
+    GlassFill = Color(0xDDF4F0FF),
+    GlassBorder = Color(0x55FFFFFF),
+    GlassHighlight = Color(0x66FFFFFF),
 )
 
 val DarkDesignColors = DesignPalette(
@@ -135,6 +142,9 @@ val DarkDesignColors = DesignPalette(
     SettingsCard = Color(0xFF333333),
     FieldPill = Color(0xFF3F3F3F),
     BrandGreen = Color(0xFF1DB954),
+    GlassFill = Color(0xB8141A3A),
+    GlassBorder = Color(0x55B9A5FF),
+    GlassHighlight = Color(0x33FFFFFF),
 )
 
 /** Dark with every ground pure black, for OLED screens. */
