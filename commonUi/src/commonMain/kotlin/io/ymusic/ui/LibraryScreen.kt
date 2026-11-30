@@ -1709,8 +1709,15 @@ internal fun LibraryChip(label: String, selected: Boolean, icon: ImageVector? = 
         Row(
             Modifier
                 .clip(RoundedCornerShape(999.dp))
-                .background(if (selected) DesignColors.Accent else Color.Transparent)
-                .border(1.dp, if (selected) DesignColors.Accent else DesignColors.OutlineSoft, RoundedCornerShape(999.dp))
+                .background(
+                    if (selected) DesignColors.Accent
+                    else DesignColors.GlassFill,
+                )
+                .border(
+                    1.dp,
+                    if (selected) DesignColors.Accent else DesignColors.GlassBorder,
+                    RoundedCornerShape(999.dp),
+                )
                 .then(indication)
                 .chipPadding(leadingIcon = icon != null),
             horizontalArrangement = Arrangement.spacedBy(DesignSpacing.Space4),
@@ -2223,9 +2230,11 @@ private fun LibraryGridCard(
     val contentAlpha = if (dimmed) 0.4f else 1f
     Column(
         Modifier
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(16.dp))
+            .background(DesignColors.GlassFill)
+            .border(1.dp, DesignColors.GlassBorder, RoundedCornerShape(16.dp))
             .clickable(enabled = !dimmed, onClick = onClick)
-            .padding(6.dp),
+            .padding(8.dp),
     ) {
         Box(
             Modifier
