@@ -899,7 +899,8 @@ private fun LandscapeNowPlaying(
             Column(
                 Modifier.width(paneWidth).fillMaxHeight()
                     .windowInsetsPadding(WindowInsets.navigationBars)
-                    .background(DesignColors.Surface),
+                    .background(DesignColors.GlassFill)
+                    .border(1.dp, DesignColors.GlassBorder),
             ) {
                 PlayerTopBar(coordinator, onClose)
                 val queueListState = rememberLazyListState()
@@ -1642,7 +1643,8 @@ private fun PlayerTopBar(coordinator: PlaybackCoordinator, onClose: () -> Unit) 
     Row(
         // Paddings/gaps shave the ActionIcon hit-inset (8dp) so the glyphs keep the bar's metrics.
         Modifier.fillMaxWidth()
-            .background(DesignColors.Surface)
+            .background(DesignColors.GlassFill)
+            .border(1.dp, DesignColors.GlassBorder, RoundedCornerShape(18.dp))
             .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.CenterVertically,
